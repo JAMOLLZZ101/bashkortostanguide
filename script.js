@@ -1,14 +1,27 @@
-const sidebar = document.getElementById('sidebar');
-const toggleBtn = document.getElementById('sidebar-toggle');
-
-toggleBtn.addEventListener('click', () => {
-    sidebar.classList.toggle('open');
-    // Теперь только меняем текст, физику перемещения делает один класс .open
-    toggleBtn.innerText = sidebar.classList.contains('open') ? '◀ Скрыть' : 'Города';
-});
 // 2. ПЕРЕКЛЮЧЕНИЕ СТИЛИЗИРОВАННЫХ СТРАНИЦ ГОРОДОВ
 const cityButtons = document.querySelectorAll('.city-btn');
 const pageViews = document.querySelectorAll('.page-view');
+
+// Функция управления загрузкой карт (держит активной только одну карту)
+function updateMapForPage(activePage) {
+    // Выгружаем карты со всех остальных страниц, чтобы освободить WebGL
+    pageViews.forEach(page => {
+        if (page !== activePage) {
+            const iframe = page.querySelector('iframe');
+            if (iframe && iframe.hasAttribute('src')) {
+                iframe.removeAttribute('src');
+            }
+        }
+    });
+
+    // Загружаем карту только для открытой страницы
+    if (activePage) {
+        const activeIframe = activePage.querySelector('iframe');
+        if (activeIframe && activeIframe.dataset.src && !activeIframe.getAttribute('src')) {
+            activeIframe.src = activeIframe.dataset.src;
+        }
+    }
+}
 
 cityButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -25,6 +38,7 @@ cityButtons.forEach(btn => {
                 // Небольшой таймаут, чтобы анимация сработала корректно
                 setTimeout(() => {
                     page.classList.add('active');
+                    updateMapForPage(page); // Подгружаем карту уже после появления блока
                 }, 50);
             }
         });
@@ -35,19 +49,8 @@ cityButtons.forEach(btn => {
     });
 });
 
-// 3. ПЛАВНОЕ РАЗВОРАЧИВАНИЕ СПИСКА (АККОРДЕОН)
-const accordionHeaders = document.querySelectorAll('.accordion-header');
-
-accordionHeaders.forEach(header => {
-    header.addEventListener('click', () => {
-        const currentItem = header.parentElement;
-        
-        // Опционально: закрывать другие открытые элементы при открытии нового
-        document.querySelectorAll('.accordion-item').forEach(item => {
-            if (item !== currentItem) item.classList.remove('expanded');
-        });
-
-        // Переключаем состояние текущего элемента
-        currentItem.classList.toggle('expanded');
-    });
-});
+// Загружаем карту для города, который открыт по умолчанию при старте сайта
+const initialPage = document.querySelector('.page-view.active');
+if (initialPage) {
+    updateMapForPage(initialPage);
+}
