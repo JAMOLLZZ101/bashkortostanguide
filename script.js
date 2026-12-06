@@ -62,3 +62,21 @@ const initialPage = document.querySelector('.page-view.active');
 if (initialPage) {
     updateMapForPage(initialPage);
 }
+
+// 3. ПЛАВНОЕ РАЗВОРАЧИВАНИЕ СПИСКА (АККОРДЕОН)
+const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+accordionHeaders.forEach(header => {
+    header.addEventListener('click', () => {
+        const currentItem = header.parentElement;
+        
+        // Опционально: закрывать другие открытые элементы при открытии нового
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            if (item !== currentItem) item.classList.remove('expanded');
+        });
+
+        // Переключаем состояние текущего элемента
+        currentItem.classList.toggle('expanded');
+    });
+});
+
