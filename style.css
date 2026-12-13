@@ -166,6 +166,61 @@ body {
 .welcome-card h2 { font-size: 1.4rem; font-weight: 400; margin-bottom: 20px; color: #e0e0e0; border: none; }
 .welcome-card p { line-height: 1.6; font-size: 1.1rem; margin: 0; }
 
+.category-group {
+    --accent: var(--primary);
+    margin-top: 16px;
+}
+
+.category-header {
+    background: var(--accent);
+    color: #fff;
+    padding: 18px 22px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.category-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--speed) ease-out;
+}
+
+.category-group.expanded .category-body {
+    max-height: 5000px;
+    padding: 4px 2px 10px;
+}
+
+.category-group.expanded .category-header .arrow {
+    transform: rotate(180deg);
+}
+
+/* Внутренние карточки наследуют цвет категории */
+.category-group .accordion-header {
+    border-left-color: var(--accent);
+}
+
+.category-group .route-btn {
+    background-color: var(--accent);
+}
+
+.category-group .route-btn:hover {
+    filter: brightness(0.85);
+}
+
+/* Цвета под новые требования */
+.category--sights     { --accent: #1b4d3e; }
+.category--pharmacies { --accent: #0f766e; }
+.category--shops      { --accent: #1d4ed8; }
+.category--coupons    { --accent: #c2410c; }
+
+
 /* СПИСОК-АККОРДЕОН (Разворачивающиеся элементы) */
 .accordion-list {
     display: flex;
