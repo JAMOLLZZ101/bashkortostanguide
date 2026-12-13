@@ -63,6 +63,24 @@ if (initialPage) {
     updateMapForPage(initialPage);
 }
 
+document.querySelectorAll('.category-header').forEach((header) => {
+    header.addEventListener('click', () => {
+        const group = header.closest('.category-group');
+        const page = header.closest('.page-view') || document;
+        const wasOpen = group.classList.contains('expanded');
+
+        // Закрываем другие категории только в текущем городе
+        page.querySelectorAll('.category-group').forEach((el) => {
+            el.classList.remove('expanded');
+        });
+
+        if (!wasOpen) {
+            group.classList.add('expanded');
+        }
+    });
+});
+
+
 // 3. ПЛАВНОЕ РАЗВОРАЧИВАНИЕ СПИСКА (АККОРДЕОН)
 const accordionHeaders = document.querySelectorAll('.accordion-header');
 
